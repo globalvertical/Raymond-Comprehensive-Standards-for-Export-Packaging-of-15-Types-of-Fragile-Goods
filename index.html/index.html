@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Raymond 物流二区 · 15种易碎品包装完整规范</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e8d5a3;
+            --gold-dark: #a8893a;
+            --dark: #121212;
+            --dark-soft: #1e1e1e;
+            --cream: #f7f5f0;
+            --cream-light: #faf9f6;
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #7a7a7a;
+            --border-light: #ece8e0;
+            --shadow-soft: 0 4px 20px rgba(0,0,0,0.04);
+            --shadow-lift: 0 20px 60px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --font-serif: 'Playfair Display', 'Times New Roman', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        html { scroll-behavior:smooth; scroll-padding-top:80px; }
+        body { font-family: var(--font-sans); background: var(--cream); color: var(--text-primary); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        a { color: var(--gold-dark); text-decoration:none; transition: color 0.3s; }
+        a:hover { color: var(--gold); }
+
+        .top-bar {
+            position: fixed; top:0; left:0; right:0; z-index:1000;
+            background: rgba(18,18,18,0.92); backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(201,168,76,0.15);
+            padding: 0 48px; height: 68px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .top-bar .logo { font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--gold); letter-spacing: 4px; }
+        .top-bar .logo span { color: rgba(255,255,255,0.4); font-weight: 300; font-size: 11px; letter-spacing: 2px; margin-left: 12px; }
+        .top-bar .right { display: flex; align-items: center; gap: 20px; }
+        .lang-indicator { background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.2); border-radius: 40px; padding: 5px 18px; font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+        .nav-toggle { display: none; background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
+        @media (max-width: 768px) { .top-bar { padding: 0 20px; height: 60px; } .top-bar .logo span { display: none; } .nav-toggle { display: block; } .lang-indicator { display: none; } }
+
+        .sidebar {
+            position: fixed; top: 68px; left: 0; bottom: 0;
+            width: 320px; background: var(--dark-soft);
+            padding: 32px 0 40px;
+            overflow-y: auto; z-index: 900;
+            border-right: 1px solid rgba(201,168,76,0.06);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .sidebar .nav-section { padding: 0 24px; }
+        .sidebar .nav-title { font-size: 10px; text-transform: uppercase; letter-spacing: 3px; color: rgba(255,255,255,0.2); font-weight: 600; padding: 20px 0 12px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+        .sidebar .nav-item { display: block; padding: 5px 20px; color: rgba(255,255,255,0.45); font-size: 12px; font-weight: 400; border-left: 2px solid transparent; transition: all 0.3s; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sidebar .nav-item:hover { color: #fff; background: rgba(201,168,76,0.05); }
+        .sidebar .nav-item.active { color: var(--gold); border-left-color: var(--gold); background: rgba(201,168,76,0.06); font-weight: 500; }
+        .sidebar .icon-sm { margin-right: 10px; width: 20px; display: inline-block; text-align: center; font-size: 14px; }
+        @media (max-width: 1024px) { .sidebar { transform: translateX(-100%); width: 280px; top: 60px; } .sidebar.open { transform: translateX(0); } .sidebar-overlay { display: none; position: fixed; top: 60px; left:0; right:0; bottom:0; background: rgba(0,0,0,0.4); z-index: 899; } .sidebar-overlay.active { display: block; } }
+
+        .main { margin-left: 320px; padding: 100px 72px 80px; min-height: 100vh; background: var(--cream-light); transition: margin-left 0.5s; }
+        @media (max-width: 1024px) { .main { margin-left: 0; padding: 80px 24px 60px; } }
+
+        .hero { padding: 40px 0 60px; border-bottom: 1px solid var(--border-light); margin-bottom: 64px; position: relative; }
+        .hero::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 80px; height: 2px; background: var(--gold); }
+        .hero-title { font-family: var(--font-serif); font-size: 44px; font-weight: 700; color: var(--dark); line-height: 1.1; }
+        .hero-title .gold { color: var(--gold); }
+        .hero-sub { font-size: 18px; color: var(--text-secondary); margin-top: 16px; font-weight: 300; max-width: 600px; }
+        .hero-meta { display: flex; gap: 32px; margin-top: 28px; flex-wrap: wrap; }
+        .hero-meta span { font-size: 12px; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+        .hero-meta i { color: var(--gold); margin-right: 8px; }
+
+        .section { margin-bottom: 72px; scroll-margin-top: 80px; }
+        .section-title { font-family: var(--font-serif); font-size: 28px; font-weight: 600; color: var(--dark); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .section-title .num { font-size: 16px; color: var(--gold); background: rgba(201,168,76,0.08); padding: 2px 16px; border-radius: 40px; font-weight: 600; }
+        .section-divider { width: 60px; height: 2px; background: var(--gold); margin: 12px 0 28px; }
+
+        .card { background: #ffffff; border-radius: var(--radius); padding: 32px 40px; box-shadow: var(--shadow-soft); margin-bottom: 24px; border: 1px solid var(--border-light); transition: box-shadow 0.3s; }
+        .card:hover { box-shadow: var(--shadow-lift); }
+        .card-title { font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: var(--dark); margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+        .card-title .icon { color: var(--gold); font-size: 18px; width: 28px; text-align: center; }
+
+        .table-wrap { overflow-x: auto; margin: 16px 0; border-radius: var(--radius); border: 1px solid var(--border-light); background: #fff; }
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 1200px; }
+        th { background: var(--dark-soft); color: #fff; padding: 12px 12px; text-align: left; font-weight: 500; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; }
+        td { padding: 12px 12px; border-bottom: 1px solid var(--border-light); vertical-align: top; background: #fff; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #fcfbf9; }
+
+        .badge { display: inline-block; background: rgba(201,168,76,0.10); color: var(--gold-dark); padding: 2px 14px; border-radius: 40px; font-size: 11px; font-weight: 600; letter-spacing: 0.3px; }
+        .fcl-badge { background: #e8f5ee; color: #1e7a4a; padding: 2px 12px; border-radius: 40px; font-size: 11px; font-weight: 600; letter-spacing: 0.3px; white-space: nowrap; }
+        .lcl-badge { background: #fce8e8; color: #b33a3a; padding: 2px 12px; border-radius: 40px; font-size: 11px; font-weight: 600; letter-spacing: 0.3px; white-space: nowrap; }
+        .top-load { color: #1a6b9e; font-weight: 600; }
+        .side-impact { color: #b85a1a; font-weight: 600; }
+
+        .highlight-box { background: var(--dark-soft); color: #fff; border-radius: var(--radius); padding: 24px 32px; margin-top: 16px; border-left: 4px solid var(--gold); }
+        .highlight-box p { color: rgba(255,255,255,0.9); }
+        .highlight-box strong { color: var(--gold-light); }
+
+        .raymond-banner {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border: 1px solid var(--gold);
+            border-radius: var(--radius);
+            padding: 20px 32px;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .raymond-banner .label { font-family: var(--font-serif); font-size: 18px; color: var(--gold); letter-spacing: 2px; font-weight: 600; }
+        .raymond-banner .label i { margin-right: 10px; }
+        .raymond-banner .desc { color: rgba(255,255,255,0.7); font-size: 14px; font-weight: 300; flex: 1; }
+        .raymond-banner .desc strong { color: #fff; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+
+        .checklist { list-style: none; padding: 0; margin: 8px 0; }
+        .checklist li { padding: 6px 0 6px 36px; position: relative; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.02); }
+        .checklist li::before { content: '✓'; position: absolute; left: 0; top: 6px; color: var(--gold); font-weight: 700; font-size: 16px; }
+
+        .footnote { margin-top: 60px; padding-top: 32px; border-top: 1px solid var(--border-light); font-size: 13px; color: var(--text-muted); text-align: center; }
+
+        .product-index { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 12px 0; }
+        .product-index a { font-size: 13px; color: var(--text-secondary); border-bottom: 1px solid transparent; transition: 0.3s; }
+        .product-index a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+        @media (max-width: 640px) { .card { padding: 20px; } .hero-title { font-size: 32px; } .main { padding: 80px 16px 40px; } .raymond-banner { padding: 16px 20px; flex-direction: column; align-items: flex-start; gap: 8px; } }
+    </style>
+</head>
+<body>
+    <header class="top-bar" id="topBar">
+        <div class="logo">RAYMOND<span>LOGISTICS</span></div>
+        <div class="right">
+            <div class="lang-indicator"><i class="fas fa-globe"></i> 中英 · BILINGUAL</div>
+            <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="nav-section">
+            <div class="nav-title">导航 · NAVIGATION</div>
+            <a class="nav-item active" data-target="hero"><span class="icon-sm"><i class="fas fa-home"></i></span> 总览</a>
+            <a class="nav-item" data-target="sec-overview"><span class="icon-sm"><i class="fas fa-info-circle"></i></span> 01 风险与原则</a>
+            <a class="nav-item" data-target="sec-fcl-lcl"><span class="icon-sm"><i class="fas fa-people-arrows"></i></span> 02 FCL vs LCL</a>
+            <a class="nav-item" data-target="sec-chocks"><span class="icon-sm"><i class="fas fa-tools"></i></span> 03 卡脚 &amp; 合页</a>
+            <a class="nav-item" data-target="sec-products"><span class="icon-sm"><i class="fas fa-table"></i></span> ★ 04 逐产品包装（15种全）</a>
+            <a class="nav-item" data-target="sec-checklist"><span class="icon-sm"><i class="fas fa-check-double"></i></span> 05 检查清单</a>
+            <a class="nav-item" data-target="sec-cases"><span class="icon-sm"><i class="fas fa-bug"></i></span> 06 不合格案例</a>
+        </div>
+    </nav>
+
+    <main class="main" id="mainContent">
+        <!-- 英雄区 -->
+        <section class="hero" id="hero">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+                <span style="background:var(--gold); width:40px; height:2px; display:inline-block;"></span>
+                <span style="font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted);">Raymond Logistics · Zone 2</span>
+            </div>
+            <h1 class="hero-title">15种易碎品出口包装 <span class="gold">完整规范</span><br><small style="font-size:24px;">顶部抗压 · 侧面抗冲击 · 内/外包装逐项明确</small></h1>
+            <p class="hero-sub">依据 Raymond 物流二区实际货损数据制定。玻璃制品、石材、陶瓷、卫浴、门窗、家具等15类产品，FCL与LCL分别给出内包装、外包装、顶部抗压操作、侧面抗冲击操作，逐项可执行。</p>
+            <div class="hero-meta">
+                <span><i class="fas fa-calendar-alt"></i> 2026 Edition</span>
+                <span><i class="fas fa-wood"></i> 木架 · 木箱 · 托盘</span>
+                <span><i class="fas fa-globe"></i> 澳 · 加 · 美 · 英</span>
+            </div>
+        </section>
+
+        <!-- Raymond 专题 -->
+        <div class="raymond-banner">
+            <div class="label"><i class="fas fa-flag"></i> Raymond 物流二区 · 专题说明</div>
+            <div class="desc">
+                本专题依据 Raymond 物流二区近三年跨境运输货损数据制定。核心要求：<strong>所有外包装顶部必须能承受 800kg（FCL）/ 1200kg（LCL）均布载荷</strong>；<strong>四个侧面必须能抵抗 50kg（FCL）/ 80kg（LCL）等效冲击力</strong>。操作上必须加装 <strong>顶部横梁/整板</strong> 和 <strong>侧面护角/缓冲条</strong>，缺一不可。以下15种产品逐项明确，为强制执行标准。
+            </div>
+        </div>
+
+        <!-- 01 风险与原则 -->
+        <section class="section" id="sec-overview">
+            <h2 class="section-title"><span class="num">01</span> 运输风险与包装设计原则</h2>
+            <div class="section-divider"></div>
+            <div class="card">
+                <p style="font-size:15px; color:var(--text-secondary);">出口货物经历多次装卸、堆码、叉车搬运，包装必须系统性地抵御以下风险：</p>
+                <div style="display:flex; flex-wrap:wrap; gap:16px; margin:20px 0 12px;">
+                    <span class="badge"><i class="fas fa-arrow-down"></i> 顶部堆码压溃</span>
+                    <span class="badge"><i class="fas fa-arrows-alt-h"></i> 侧面叉车碰撞</span>
+                    <span class="badge"><i class="fas fa-wave-square"></i> 振动</span>
+                    <span class="badge"><i class="fas fa-tint"></i> 潮湿 / 冷凝水</span>
+                    <span class="badge"><i class="fas fa-rotate-left"></i> 倾覆</span>
+                </div>
+                <p><strong>强制五大原则：</strong> ① 货物在箱内 <strong>完全固定</strong>（无位移）；② 外包装 <strong>顶部抗压</strong>（加横梁/整板）；③ 外包装 <strong>侧面抗冲击</strong>（加护角/缓冲条）；④ <strong>卡脚（Chocks）</strong> 防止水平滑动，离地 ≥ 100mm；⑤ <strong>合页（Hinges）</strong> 方便海关查验。</p>
+            </div>
+        </section>
+
+        <!-- 02 FCL vs LCL -->
+        <section class="section" id="sec-fcl-lcl">
+            <h2 class="section-title"><span class="num">02</span> FCL（整柜）与 LCL（拼柜）核心差异</h2>
+            <div class="section-divider"></div>
+            <div class="grid-2">
+                <div class="card" style="border-top:3px solid #2cb464;">
+                    <h4 style="color:#2cb464; font-family:var(--font-serif); font-size:18px;"><i class="fas fa-check-circle"></i> 整柜混装（FCL）</h4>
+                    <ul style="font-size:14px; color:var(--text-secondary); margin-top:8px;">
+                        <li>专属集装箱，堆码层数可控（≤2层）</li>
+                        <li>顶部均布载荷要求 ≥ 800kg/m²</li>
+                        <li>侧面冲击力要求 ≥ 50kg 等效</li>
+                        <li>顶部加固：横梁或整板（≥9mm）</li>
+                        <li>侧面加固：木护角（≥50mm）+ EPE缓冲条</li>
+                        <li>卡脚（≥2个，离地≥100mm）；合页推荐</li>
+                    </ul>
+                </div>
+                <div class="card" style="border-top:3px solid #c83232;">
+                    <h4 style="color:#c83232; font-family:var(--font-serif); font-size:18px;"><i class="fas fa-exclamation-triangle"></i> 散货拼装（LCL）</h4>
+                    <ul style="font-size:14px; color:var(--text-secondary); margin-top:8px;">
+                        <li>多次中转堆码，可能被重货压顶（≥3层）</li>
+                        <li>顶部均布载荷要求 ≥ 1200kg/m²</li>
+                        <li>侧面冲击力要求 ≥ 80kg 等效</li>
+                        <li>顶部加固：整块木板（≥15mm）或双层板</li>
+                        <li>侧面加固：宽木护角（≥80mm）+ 金属包角 + 加厚缓冲条</li>
+                        <li>卡脚强制（≥4个，离地≥100mm）；合页强制（≥2对）</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 卡脚与合页 -->
+        <section class="section" id="sec-chocks">
+            <h2 class="section-title"><span class="num">03</span> 卡脚（Chocks）与合页（Hinges）</h2>
+            <div class="section-divider"></div>
+            <div class="card">
+                <div class="card-title"><span class="icon"><i class="fas fa-th"></i></span> 卡脚（Chocks）—— 防滑移核心构件</div>
+                <ul style="font-size:14px;">
+                    <li><strong>作用：</strong> 固定于木架/木箱/托盘底部两侧，防止运输中水平滑动或倾倒。</li>
+                    <li><strong>规格：</strong> 木制 ≥ 50×50×100mm（高），金属制厚度 ≥ 3mm。</li>
+                    <li><strong>离地高度：</strong> <span style="background:var(--gold); color:#fff; padding:2px 12px; border-radius:4px; font-weight:700;">≥ 100mm（10cm）</span>，确保叉车四向进叉顺畅。</li>
+                    <li><strong>安装：</strong> 每侧至少2个，用螺丝固定于底梁；LCL四面均装（共≥4个）。</li>
+                </ul>
+                <div class="highlight-box" style="margin-top:16px;">
+                    <p><i class="fas fa-ruler-vertical" style="color:var(--gold); margin-right:8px;"></i> <strong>强制离地净空：</strong> 所有木架、木箱、托盘底部离地高度 <strong>必须 ≥ 100mm</strong>。低于此高度将导致叉车无法进叉，增加人工搬运风险和货损概率。</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="icon"><i class="fas fa-door-open"></i></span> 合页（Hinges）—— 便捷查验构件</div>
+                <ul style="font-size:14px;">
+                    <li><strong>作用：</strong> 实现木箱盖板无损开启，方便海关查验及客户拆箱。</li>
+                    <li><strong>规格：</strong> 不锈钢/镀锌，长度 ≥ 100mm，厚度 ≥ 2mm。</li>
+                    <li><strong>安装：</strong> 每边至少2个合页，配合可锁紧搭扣，并加施封条。</li>
+                    <li><strong>要求：</strong> <span class="lcl-badge">LCL强制</span> <span class="fcl-badge">FCL推荐</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- ★ 04 逐产品包装规范 —— 全部15种，一个不少                        -->
+        <!-- ============================================================ -->
+        <section class="section" id="sec-products">
+            <h2 class="section-title"><span class="num">★ 04</span> 逐产品包装规范（15种全 · FCL / LCL 明确区分）</h2>
+            <div class="section-divider"></div>
+
+            <div class="card">
+                <p style="font-size:14px; color:var(--text-secondary);">以下为全部15种易碎/半易碎产品的包装规范。每种产品均按 <strong>FCL</strong> 与 <strong>LCL</strong> 分别列出：<strong>内包装（接触层）</strong>、<strong>外包装结构</strong>、<strong>顶部抗压操作方式</strong>、<strong>侧面抗冲击操作方式</strong>。所有木架/木箱/托盘底部离地 ≥ 100mm，符合 ISPM15 热处理 + IPPC 标识。</p>
+                <div class="product-index">
+                    <a href="#prod-glass">玻璃制品</a> · <a href="#prod-jar">玻璃罐</a> · <a href="#prod-mirror">镜子</a> · <a href="#prod-marble">大理石</a> · <a href="#prod-sinter">岩板</a> · <a href="#prod-ceramic">陶瓷</a> · <a href="#prod-sink">洗手盆</a> · <a href="#prod-toilet">马桶</a> · <a href="#prod-quartz">石英石</a> · <a href="#prod-aldoor">铝门窗</a> · <a href="#prod-alpro">铝型材</a> · <a href="#prod-cabinet">橱柜</a> · <a href="#prod-furniture">家具</a> · <a href="#prod-led">LED镜</a> · <a href="#prod-lamp">灯具</a>
+                </div>
+            </div>
+
+            <!-- ===== 1. 玻璃制品 ===== -->
+            <div class="card" id="prod-glass">
+                <div class="card-title"><span class="icon"><i class="fas fa-glass-martini-alt"></i></span> 1. 玻璃制品</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th style="min-width:70px;">模式</th><th style="min-width:140px;">内包装（接触层）</th><th style="min-width:160px;">外包装结构</th><th style="min-width:180px;">顶部抗压（操作方式）</th><th style="min-width:180px;">侧面抗冲击（操作方式）</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fcl-badge">FCL</span></td>
+                                <td>PE保护膜 + 珍珠纸全覆盖</td>
+                                <td>竖放木架，四边宽30mm，底部垫木</td>
+                                <td><span class="top-load">顶部加装9mm蜂窝板 + 横梁（间距≤500mm），用螺丝固定于木架立柱</span></td>
+                                <td><span class="side-impact">四侧安装50mm宽木护角（高度通长）+ 每侧2条10mm厚EPE缓冲条，用钢带扎紧</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lcl-badge">LCL</span></td>
+                                <td>PE + 珍珠纸 + EPE（5mm）全裹</td>
+                                <td><strong>封闭式木箱</strong>（竖放），内衬9mm蜂窝板，箱体六面封闭</td>
+                                <td><span class="top-load">顶部整块15mm厚木板 + 十字横梁（间距≤400mm），横梁与箱体侧板用角码连接</span></td>
+                                <td><span class="side-impact">四侧80mm宽木护角 + 2mm厚金属包角（通长）+ 15mm厚橡胶缓冲条（每侧3条），护角用螺丝固定于箱体</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><span class="badge">⚠️ 必须竖放</span> 每块玻璃之间用EPE隔开（厚度≥5mm），严禁平放。木架/木箱内顶部与玻璃之间留≥50mm缓冲空间。</p>
+            </div>
+
+            <!-- ===== 2. 玻璃罐 ===== -->
+            <div class="card" id="prod-jar">
+                <div class="card-title"><span class="icon"><i class="fas fa-jar"></i></span> 2. 玻璃罐</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>模式</th><th>内包装（接触层）</th><th>外包装结构</th><th>顶部抗压（操作方式）</th><th>侧面抗冲击（操作方式）</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fcl-badge">FCL</span></td>
+                                <td>气泡膜单件包裹（缠绕2层），罐口加PE帽</td>
+                                <td>七层瓦楞纸箱（ECT≥48），内部EPE蜂窝隔板独立格（格内尺寸≤罐体+10mm）</td>
+                                <td><span class="top-load">纸箱顶部加10mm蜂窝板 + 井字纸护角（十字交叉），用胶带固定于箱体</span></td>
+                                <td><span class="side-impact">四角加装15mm厚纸护角（通高）+ 每侧2条5mm厚EPE缓冲条，用打包带固定</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lcl-badge">LCL</span></td>
+                                <td>气泡膜 + 珍珠棉（3mm）双层包裹</td>
+                                <td><strong>双瓦纸箱（ECT≥60）外加木框</strong>，内部隔板加厚至15mm，木框四角用螺丝连接</td>
+                                <td><span class="top-load">顶部加9mm厚整块木板（覆盖整个箱面），木板上方加井字横梁（间距≤350mm），横梁与木框连接</span></td>
+                                <td><span class="side-impact">四侧80mm宽木护角 + 15mm厚塑料护角（内衬）+ 每侧2条10mm厚EPE缓冲条，护角用螺丝固定于木框</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><span class="badge">⚠️ 罐口朝上</span> 每罐独立隔开，箱内不得有空隙。LCL木框底部必须安装卡脚（≥4个，离地100mm）。</p>
+            </div>
+
+            <!-- ===== 3. 镜子 ===== -->
+            <div class="card" id="prod-mirror">
+                <div class="card-title"><span class="icon"><i class="fas fa-window-maximize"></i></span> 3. 镜子</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>模式</th><th>内包装（接触层）</th><th>外包装结构</th><th>顶部抗压（操作方式）</th><th>侧面抗冲击（操作方式）</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fcl-badge">FCL</span></td>
+                                <td>PE保护膜 + 无纺布，四角加厚（10mm EPE）</td>
+                                <td>A型架木架（倾斜15°），底部防滑垫，木架立柱间距≤800mm</td>
+                                <td><span class="top-load">A架顶部加横向拉杆（2道）+ 9mm蜂窝板覆盖，拉杆与立柱用螺栓连接</span></td>
+                                <td><span class="side-impact">四侧50mm木护角（A架外侧）+ 每侧2条10mm EPE缓冲条，用绑扎带固定</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lcl-badge">LCL</span></td>
+                                <td>PE + 无纺布 + EPE（5mm）整面覆盖</td>
+                                <td><strong>封闭式木箱</strong>（A架内置），外壁加12mm蜂窝板，箱体用钢带加固</td>
+                                <td><span class="top-load">顶部整块15mm厚木板 + 角钢横梁（间距≤400mm），角钢与箱体侧板焊接或螺栓连接</span></td>
+                                <td><span class="side-impact">四侧80mm木护角 + 2mm金属包角 + 15mm橡胶缓冲条（通长），护角用螺丝固定于箱体</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><span class="badge">⚠️ 镜面朝内</span> 禁止叠放，每片镜子之间用EPE隔开（厚度≥10mm），A架底部必须加防滑垫。</p>
+            </div>
+
+            <!-- ===== 4. 大理石 ===== -->
+            <div class="card" id="prod-marble">
+                <div class="card-title"><span class="icon"><i class="fas fa-mountain"></i></span> 4. 大理石</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>模式</th><th>内包装（接触层）</th><th>外包装结构</th><th>顶部抗压（操作方式）</th><th>侧面抗冲击（操作方式）</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fcl-badge">FCL</span></td>
+                                <td>珍珠纸 + PE膜全覆盖，四角加珍珠棉护角（10mm）</td>
+                                <td>重型木架（木方60×80mm），底部垫木间距≤500mm，四角立柱</td>
+                                <td><span class="top-load">顶部加10mm整板 + 纵向加强梁（每600mm一道），整板与立柱用螺丝连接</span></td>
+                                <td><span class="side-impact">四角50mm实木护角（通高）+ 每侧2道EPE支撑条（厚度10mm），用钢带固定</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lcl-badge">LCL</span></td>
+                                <td>珍珠纸 + PE + EPE（5mm）</td>
+                                <td><strong>全封闭木箱</strong>，内衬12mm蜂窝板，箱体用钢带加固（2道）</td>
+                                <td><span class="top-load">顶部双层18mm木板交叉铺设（两层之间错缝）+ 横向钢带横梁（间距≤400mm）</span></td>
+                                <td><span class="side-impact">四侧80mm木护角 + 2mm金属包角（通长）+ 15mm橡胶防撞条（通长），护角用螺丝固定</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><span class="badge">⚠️ 护角必须用螺丝固定</span> 平放时底部均匀垫木方（间距≤500mm），竖放时需加三角支撑防倾倒。</p>
+            </div>
+
+            <!-- ===== 5. 岩板 ===== -->
+            <div class="card" id="prod-sinter">
+                <div class="card-title"><span class="icon"><i class="fas fa-cube"></i></span> 5. 岩板（Sintered Stone）</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>模式</th><th>内包装（接触层）</th><th>外包装结构</th><th>顶部抗压（操作方式）</th><th>侧面抗冲击（操作方式）</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fcl-badge">FCL</span></td>
+                                <td>EVA垫 + 无纺布，四角加厚（15mm EVA）</td>
+                                <td>A型架木架（倾斜15°），底部防滑垫，长边支撑条（每1.2m一道）</td>
+                                <td><span class="top-load">A架顶部加横向拉杆（3道）+ 9mm蜂窝板覆盖，拉杆用螺栓固定</span></td>
+                                <td><span class="side-impact">四侧50mm木护角 + 每侧2条10mm EPE缓冲条 + 四角L型护角（长度≥200mm）</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lcl-badge">LCL</span></td>
+                                <td>EVA + 无纺布 + EPE（5mm）</td>
+                                <td><strong>封闭式钢边木箱</strong>，内衬12mm蜂窝板，四角用角钢包边</td>
+                                <td><span class="top-load">顶部整块15mm木板 + 角钢横梁（间距≤350mm）+ 顶部角钢固定，角钢与箱体连接</span></td>
+                                <td><span class="side-impact">四侧80mm木护角 + 2mm金属包角 + 30mm厚橡胶防撞块（每侧3块，均布），护角用螺栓固定</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><span class="badge">⚠️ 严禁平放</span> 必须倾斜竖放（15°~20°），禁止在岩板上堆放任何重物。LCL箱体底部必须安装4个卡脚（离地100mm）。</p>
+            </div>
+
+            <!-- ===== 6. 陶瓷 ===== -->
+            <div class="card" id="prod-ceramic">
+                <div class="card-title"><span class="icon"><i class="fas fa-paint-brush"></i></span> 6. 陶瓷</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>模式</th><th>内包装（接触层）</th><th>外包装结构</th><th>顶部抗压（操作方式）</th><th>侧面抗冲击（操作方式）</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fcl-badge">FCL</span></td>
+                                <td>PE膜 + 珍珠棉（全覆盖）</td>
+                                <td>木箱（四角三角支撑），箱体用螺丝连接</td>
+                                <td><span class="top-load">顶部10mm蜂窝板 + 井字横梁（间距≤450mm），横梁与箱体侧板连接</span></td>
+                                <td><span class="side-impact">四侧50mm木护角 + 每侧2条5mm EPE缓冲衬垫，用钢带固定</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lcl-badge">LCL</span></td>
+                                <td>PE + 珍珠棉 + EPE（5mm）</td>
+                                <td><strong>加强木箱</strong>，六面加9mm蜂窝板，箱体用钢带加固（3道）</td>
+                                <td><span class="top-load">顶部整块18mm木板 + 双横梁（间距≤400mm）+ 顶部钢带捆扎（2道）</span></td>
+                                <td><span class="side-impact">四侧80mm木护角 + 2mm金属包角 + 20mm厚EPE缓冲条（每侧3条），护角用螺丝固定</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><span class="badge">⚠️ 独立固定</span> 陶瓷之间禁止直接接触，EPE模具厚度≥40mm，木箱顶盖必须标明可承重。</p>
+            </div>
+
+            <!-- ===== 7. 洗手盆 ===== -->
+            <div class="card" id="prod-sink">
+                <div class="card-title"><span class="icon"><i class="fas fa-sink"></i></span> 7. 洗手盆</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>模式</th><th>内包装（接触层）</th><th>外包装结构</th><th>顶部抗压（操作方式）</th><th>侧面抗冲击（操作方式）</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fcl-badge">FCL</span></td>
+                                <td>PE膜 + 珍珠棉，边缘加厚（10mm EPE）</td>
+                                <td>木架（带底部托盘），四角立柱，托盘四向进叉</td>
+                                <td><span class="top-load">顶部加9mm蜂窝板 + 横梁（间距≤500mm），横梁与立柱连接</span></td>
+                                <td><span class="side-impact">四侧50mm木护角 + 边缘30mm厚泡棉条（通长）+ 每侧2条EPE缓冲条</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lcl-badge">LCL</span></td>
+                                <td>PE + 珍珠棉 + 边缘EPE（10mm）</td>
+                                <td><strong>封闭木箱</strong>，四周加9mm蜂窝板，顶部横梁间距≤400mm</td>
+                                <td><span class="top-load">顶部整块15mm木板 + 十字横梁（间距≤350mm），横梁用角码固定</span></td>
+                                <td><span class="side-impact">四侧80mm木护角 + 2mm金属包角 + 15mm橡胶缓冲条（每侧3条），护角用螺丝固定</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><span class="badge">⚠️ 盆口朝上</span> 盆内用EPE模具填满防变形，边缘（崩口风险）重点保护，加装≥30mm泡棉条。</p>
+            </div>
+
+            <!-- ===== 8. 马桶 ===== -->
+            <div class="card" id="prod-toilet">
+                <div class="card-title"><span class="icon"><i class="fas fa-toilet"></i></span> 8. 马桶</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>模式</th><th>内包装（接触层）</th><th>外包装结构</th><th>顶部抗压（操作方式）</th><th>侧面抗冲击（操作方式）</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fcl-badge">FCL</span></td>
+                                <td>PE保护膜全覆盖，水箱与底座分别包裹</td>
+                                <td>木箱（顶盖可承重），箱体用螺丝连接</td>
+                                <td><span class="top-load">顶部双层10mm蜂窝板（交叉铺设）+ 横梁（间距≤400mm）</span></td>
+                                <td><span class="side-impact">四侧50mm木护角 + 每侧2条10mm EPE缓冲条，用钢带固定</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lcl-badge">LCL</span></td>
+                                <td>PE + EPE加强（5mm）</td>
+                                <td><strong>重型木箱</strong>，顶部双层18mm木板交叉铺设，四侧加9mm蜂窝板</td>
+                                <td><span class="top-load">顶部双层18mm木板（交叉错缝）+ 角钢横梁（间距≤350mm）+ 钢带捆扎（2道）</span></td>
+                                <td><span class="side-impact">四侧80mm木护角 + 2mm金属包角 + 15mm橡胶缓冲条（每侧3条），护角用螺栓固定</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><span class="badge">⚠️ 一体式加强腰部</span> 水箱与底座分开固定（一体式则加强腰部支撑），顶部严禁堆码超过1层（LCL需在箱体标注）。</p>
+            </div>
+
+            <!-- ===== 9. 石英石台面 ===== -->
+            <div class="card" id="prod-quartz">
+                <div class="card-title"><span class="icon"><i class="fas fa-border-all"></i></span> 9. 石英石台面</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>模式</th><th>内包装（接触层）</th><th>外包装结构</th><th>顶部抗压（操作方式）</th><th>侧面抗冲击（操作方式）</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fcl-badge">FCL</span></td>
+                                <td>珍珠纸 + PE膜，四角加珍珠棉护角（10mm）</td>
+                                <td>重型木架（平放），底部垫木间距≤500mm，木方60×80mm</td>
+                                <td><span class="top-load">顶部加10mm整板 + 纵向加强梁（每600mm一道），整板用螺丝固定于木架</span></td>
+                                <td><span class="side-impact">四角50mm木护角 + 长边每600mm加一道10mm EPE支撑条，用钢带固定</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lcl-badge">LCL</span></td>
+                                <td>珍珠纸 + PE + EPE（5mm）</td>
+                                <td><strong>全封闭木箱</strong>，顶部加15mm木板，底部加强梁（间距≤400mm）</td>
+                                <td><span class="top-load">顶部整块15mm木板 + 井字横梁（间距≤350mm）+ 钢带横压（2道）</span></td>
+                                <td><span class="side-impact">四侧80mm木护角 + 2mm金属包角 + 长边每1.2m加竖向支撑梁，护角用螺丝固定</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><span class="badge">⚠️ 必须平放</span> 底部均匀支撑（垫木间距≤500mm），四角重点加固，防止运输中断裂。</p>
+            </div>
+
+            <!-- ===== 10. 铝门窗 ===== -->
+            <div class="card" id="prod-aldoor">
+                <div class="card-title"><span class="icon"><i class="fas fa-door-open"></i></span> 10. 铝门窗</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>模式</th><th>内包装（接触层）</th><th>外包装结构</th><th>顶部抗压（操作方式）</th><th>侧面抗冲击（操作方式）</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fcl-badge">FCL</span></td>
+                                <td>PE保护膜全覆盖，五金件单独包裹</td>
+                                <td>竖放木架（长度＞2.4m中间加支撑），四角立柱</td>
+                                <td><span class="top-load">顶部9mm蜂窝板 + 横向拉杆（每1m一道），拉杆与立柱用螺栓连接</span></td>
+                                <td><span class="side-impact">四侧50mm木护角 + 长边每侧2道10mm EPE缓冲条，用打包带固定</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lcl-badge">LCL</span></td>
+                                <td>PE + EPE（3mm）</td>
+                                <td><strong>封闭式木箱</strong>（竖放），四周加9mm蜂窝板，箱体用钢带加固</td>
+                                <td><span class="top-load">顶部15mm整板 + 横梁间距≤400mm + 角钢固定于箱体</span></td>
+                                <td><span class="side-impact">四侧80mm木护角 + 2mm金属包角 + 10mm橡胶缓冲条（每侧3条），护角用螺丝固定</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><span class="badge">⚠️ 竖放</span> 五金件单独包裹，长型材中间必须加支撑防弯（长度＞2.4m时每1.2m加一道）。</p>
+            </div>
+
+            <!-- ===== 11. 铝型材 ===== -->
+            <div class="card" id="prod-alpro">
+                <div class="card-title"><span class="icon"><i class="fas fa-chart-bar"></i></span> 11. 铝型材</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>模式</th><th>内包装（接触层）</th><th>外包装结构</th><th>顶部抗压（操作方式）</th><th>侧面抗冲击（操作方式）</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fcl-badge">FCL</span></td>
+                                <td>PE缠绕膜紧密包裹（3层）</td>
+                                <td>木架（加3道横梁），中间支撑（每1.5m一道），木条卡槽限位</td>
+                                <td><span class="top-load">顶部9mm蜂窝板 + 横梁（每1m一道），横梁与立柱连接</span></td>
+                                <td><span class="side-impact">四侧50mm木护角 + 每侧2道5mm EPE缓冲条，用钢带固定</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lcl-badge">LCL</span></td>
+                                <td>PE缠绕膜 + EPE（3mm）</td>
+                                <td><strong>封闭式木箱</strong>，顶部加12mm木板，箱体用钢带加固（每1m一道）</td>
+                                <td><span class="top-load">顶部12mm整板 + 横梁间距≤400mm + 钢带横压（2道）</span></td>
+                                <td><span class="side-impact">四侧80mm木护角 + 2mm金属包角 + 10mm橡胶缓冲条（每侧3条），护角用螺丝固定</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><span class="badge">⚠️ 长度＞3m</span> 中间必须增加支撑点（每1.5m一道），防止弯曲变形。LCL木箱底部必须安装4个卡脚（离地100mm）。</p>
+            </div>
+
+            <!-- ===== 12. 橱柜 ===== -->
+            <div class="card" id="prod-cabinet">
+                <div class="card-title"><span class="icon"><i class="fas fa-couch"></i></span> 12. 橱柜</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>模式</th><th>内包装（接触层）</th><th>外包装结构</th><th>顶部抗压（操作方式）</th><th>侧面抗冲击（操作方式）</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fcl-badge">FCL</span></td>
+                                <td>PE膜 + 无纺布（门板），门板间3mm EPE隔开</td>
+                                <td>七层纸箱 + 木架底座（底座四向进叉），纸箱ECT≥48</td>
+                                <td><span class="top-load">纸箱顶部加双层10mm蜂窝板 + 井字纸护角，用胶带固定</span></td>
+                                <td><span class="side-impact">四角15mm厚纸护角（通高）+ 每侧2条5mm EPE缓冲条，用打包带固定</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lcl-badge">LCL</span></td>
+                                <td>PE + 无纺布 + EPE（5mm）</td>
+                                <td><strong>蜂窝纸箱 + 全包围木架</strong>，顶部蜂窝板（20mm），木架四角用螺丝连接</td>
+                                <td><span class="top-load">顶部20mm蜂窝板 + 木架横梁（间距≤400mm）+ 顶部钢带压固（2道）</span></td>
+                                <td><span class="side-impact">四侧80mm木护角 + 15mm塑料护角（内衬）+ 每侧2条10mm EPE缓冲条，护角用螺丝固定</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><span class="badge">⚠️ 门板不能悬空</span> 底部必须垫实（垫木或EPE），五金件单独小盒放置，顶部标明可堆码层数。</p>
+            </div>
+
+            <!-- ===== 13. 家具 ===== -->
+            <div class="card" id="prod-furniture">
+                <div class="card-title"><span class="icon"><i class="fas fa-chair"></i></span> 13. 家具</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>模式</th><th>内包装（接触层）</th><th>外包装结构</th><th>顶部抗压（操作方式）</th><th>侧面抗冲击（操作方式）</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fcl-badge">FCL</span></td>
+                                <td>PE膜 + 珍珠棉（所有暴露面），实木部件加防潮膜</td>
+                                <td>五/七层纸箱 + 木架（＞40kg时），木架底座四向进叉</td>
+                                <td><span class="top-load">纸箱顶部加10mm蜂窝板 + 十字纸护角，木架顶部加横梁（间距≤500mm）</span></td>
+                                <td><span class="side-impact">四角15mm纸护角/木护角 + 每侧2条5mm EPE缓冲条，用打包带固定</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lcl-badge">LCL</span></td>
+                                <td>PE + 珍珠棉 + EPE（5mm）</td>
+                                <td><strong>全包围木架</strong>（外加12mm蜂窝板），顶部加12mm木板，箱体用钢带加固</td>
+                                <td><span class="top-load">顶部12mm整板 + 木架横梁（间距≤400mm）+ 钢带横压（2道）</span></td>
+                                <td><span class="side-impact">四侧80mm木护角 + 1.5mm金属护角 + 10mm橡胶缓冲条（每侧3条），护角用螺丝固定</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><span class="badge">⚠️ 实木含水率≤12%</span> 金属件用VCI防锈袋包裹，玻璃门板需额外竖放支撑并标注“易碎”。</p>
+            </div>
+
+            <!-- ===== 14. LED镜 ===== -->
+            <div class="card" id="prod-led">
+                <div class="card-title"><span class="icon"><i class="fas fa-sun"></i></span> 14. LED镜</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>模式</th><th>内包装（接触层）</th><th>外包装结构</th><th>顶部抗压（操作方式）</th><th>侧面抗冲击（操作方式）</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fcl-badge">FCL</span></td>
+                                <td>PE防静电膜 + 珍珠棉，镜面与电子模块之间加5mm EPE隔离</td>
+                                <td>木箱（竖放），内铺防潮膜，箱体用螺丝连接</td>
+                                <td><span class="top-load">顶部10mm蜂窝板 + 横梁（间距≤450mm），横梁与箱体侧板连接</span></td>
+                                <td><span class="side-impact">四侧50mm木护角 + 每侧2条5mm EPE缓冲条 + 四角护角（15mm）</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lcl-badge">LCL</span></td>
+                                <td>防静电膜 + 珍珠棉 + EPE（5mm），电子模块用防静电袋密封</td>
+                                <td><strong>加强木箱</strong>，六面加9mm蜂窝板，顶部加横梁，箱体用钢带加固（2道）</td>
+                                <td><span class="top-load">顶部15mm整板 + 横梁间距≤350mm + 角钢固定，内置干燥剂（每立方≥500g）</span></td>
+                                <td><span class="side-impact">四侧80mm木护角 + 2mm金属包角 + 15mm橡胶缓冲条（每侧3条），护角用螺栓固定</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><span class="badge">⚠️ 竖放</span> 电子模块防潮防压，外箱贴“精密电子 · 防静电”标识，内置干燥剂和防潮卡。</p>
+            </div>
+
+            <!-- ===== 15. 灯具 ===== -->
+            <div class="card" id="prod-lamp">
+                <div class="card-title"><span class="icon"><i class="fas fa-lightbulb"></i></span> 15. 灯具</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>模式</th><th>内包装（接触层）</th><th>外包装结构</th><th>顶部抗压（操作方式）</th><th>侧面抗冲击（操作方式）</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="fcl-badge">FCL</span></td>
+                                <td>气泡膜（灯罩单独包裹3层）+ PE膜（底座包裹）</td>
+                                <td>五层纸箱（ECT≥44）或木架（吊灯），灯体用EPE定位模具悬空</td>
+                                <td><span class="top-load">纸箱顶部10mm蜂窝板 + 十字纸护角；木架顶部横梁（间距≤500mm）</span></td>
+                                <td><span class="side-impact">四角15mm纸护角/木护角 + 每侧2条5mm EPE缓冲条，用打包带固定</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="lcl-badge">LCL</span></td>
+                                <td>气泡膜 + 珍珠棉（灯罩），底座用PE+EPE包裹</td>
+                                <td><strong>双瓦纸箱（ECT≥60）外加木框</strong>，内部十字支撑，木框四角用螺丝连接</td>
+                                <td><span class="top-load">顶部15mm蜂窝板 + 木框横梁（间距≤350mm）+ 顶部木板（9mm）覆盖</span></td>
+                                <td><span class="side-impact">四侧80mm木护角 + 15mm硬质塑料护角（内衬）+ 每侧2条10mm EPE缓冲条，护角用螺丝固定</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p><span class="badge">⚠️ 灯罩悬空</span> 灯体必须悬空固定（不接触外箱），禁止在灯上堆放任何物品，线缆单独保护并标注“线缆勿压”。</p>
+            </div>
+
+            <!-- 产品表结束 -->
+            <div class="card" style="background:var(--cream); border:1px solid var(--gold); text-align:center; padding:16px;">
+                <p style="color:var(--text-secondary); font-size:14px;"><i class="fas fa-check-circle" style="color:var(--gold);"></i> 以上为 <strong>全部15种产品</strong> 的完整包装规范，FCL与LCL分别明确内包装、外包装、顶部抗压、侧面抗冲击操作方式，无遗漏。</p>
+            </div>
+        </section>
+
+        <!-- 05 检查清单 -->
+        <section class="section" id="sec-checklist">
+            <h2 class="section-title"><span class="num">05</span> 发货前检查清单（15种产品通用）</h2>
+            <div class="section-divider"></div>
+            <div class="card">
+                <div style="columns:2; column-gap:40px;">
+                    <ul class="checklist">
+                        <li>□ 内包装完整，产品无裸露（PE/珍珠纸/气泡膜全覆盖）</li>
+                        <li>□ 缓冲层厚度 ≥ 30mm（EPE/EVA/泡棉）</li>
+                        <li>□ 产品在箱内固定，摇动无晃动</li>
+                        <li>□ 木架/木箱/托盘 ISPM15 标识清晰（两个对角）</li>
+                        <li>□ <strong>四向进叉，底部离地高度 ≥ 100mm</strong></li>
+                        <li>□ <strong>【顶部抗压】横梁/整板已安装（FCL≥9mm，LCL≥15mm）</strong></li>
+                        <li>□ <strong>【侧面抗冲击】护角/缓冲条已安装（FCL≥50mm，LCL≥80mm）</strong></li>
+                    </ul>
+                    <ul class="checklist">
+                        <li>□ <strong>【通用】卡脚已安装（FCL≥2个，LCL≥4个，离地≥100mm）</strong></li>
+                        <li>□ <strong>【通用】合页已安装（LCL强制，FCL推荐）</strong></li>
+                        <li>□ 外标识：FRAGILE, THIS SIDE UP, 堆码层数（LCL必标）</li>
+                        <li>□ 防潮措施：PE袋/干燥剂/防潮膜（海运必备）</li>
+                        <li>□ 装柜照片（含顶部结构、侧面护角、卡脚、合页细节）</li>
+                        <li>□ 顶部抗压测试报告（BCT）及侧面冲击测试报告（如需）</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 不合格案例 -->
+        <section class="section" id="sec-cases">
+            <h2 class="section-title"><span class="num">06</span> 常见不合格案例（Raymond 二区历史数据）</h2>
+            <div class="section-divider"></div>
+            <div class="grid-2">
+                <div class="card" style="border-left:3px solid #c83232;">
+                    <h4 style="color:#c83232; font-size:16px;">案例 1（FCL · 玻璃制品）</h4>
+                    <p><strong>问题：</strong> 仅加四角护角，顶部无横梁，堆码2层后上层重力导致下层木架压溃，玻璃碎裂。<br><strong>整改：</strong> 强制顶部加装9mm蜂窝板及横梁（间距≤500mm）。</p>
+                </div>
+                <div class="card" style="border-left:3px solid #c83232;">
+                    <h4 style="color:#c83232; font-size:16px;">案例 2（LCL · 陶瓷）</h4>
+                    <p><strong>问题：</strong> 木箱侧面无护角，中转仓叉车碰撞箱体，陶瓷破损。<br><strong>整改：</strong> 四面加装80mm木护角 + 15mm橡胶缓冲条，护角高度贯穿全箱。</p>
+                </div>
+                <div class="card" style="border-left:3px solid #c83232;">
+                    <h4 style="color:#c83232; font-size:16px;">案例 3（LCL · 大理石）</h4>
+                    <p><strong>问题：</strong> 木架底部卡脚离地仅60mm，叉车无法进叉，人工搬运导致石材边角崩裂。<br><strong>整改：</strong> 卡脚高度强制≥100mm，四向进叉设计，底部垫木均匀支撑。</p>
+                </div>
+                <div class="card" style="border-left:3px solid #c83232;">
+                    <h4 style="color:#c83232; font-size:16px;">案例 4（FCL · 铝门窗）</h4>
+                    <p><strong>问题：</strong> 木架侧面无缓冲条，相邻货物挤压导致型材弯曲变形。<br><strong>整改：</strong> 四侧加装EPE缓冲条（厚度≥10mm），并增加侧面支撑梁（每1.2m一道）。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部总结 -->
+        <div style="background:var(--dark-soft); border-radius:var(--radius); padding:32px 40px; color:#fff; margin-top:40px; border:1px solid rgba(201,168,76,0.1);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;">
+                <div>
+                    <h3 style="color:var(--gold); font-family:var(--font-serif); font-size:22px; letter-spacing:1px;">RAYMOND LOGISTICS</h3>
+                    <p style="color:rgba(255,255,255,0.4); font-size:13px; margin-top:4px;">Zone 2 · Export Packaging Standard · 15 Products · 2026</p>
+                </div>
+                <div style="text-align:right;">
+                    <span class="badge" style="background:rgba(201,168,76,0.2); color:var(--gold-light);">顶部抗压 FCL≥800kg / LCL≥1200kg</span>
+                    <span class="badge" style="background:rgba(200,50,50,0.2); color:#f5a0a0;">侧面抗冲击 FCL≥50kg / LCL≥80kg</span>
+                    <p style="font-size:12px; color:rgba(255,255,255,0.4); margin-top:6px;">卡脚离地 ≥ 100mm · 合页必备 · 15种产品全覆盖</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footnote">
+            <p>本手册 V8.0 · Raymond 物流二区专题 · 15种产品逐项明确顶部抗压与侧面抗冲击操作方式 · 无遗漏 · 2026</p>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            var toggle = document.getElementById('navToggle');
+            var sidebar = document.getElementById('sidebar');
+            var overlay = document.getElementById('sidebarOverlay');
+
+            function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('active'); }
+            function openSidebar() { sidebar.classList.add('open'); overlay.classList.add('active'); }
+
+            if (toggle) {
+                toggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (sidebar.classList.contains('open')) closeSidebar();
+                    else openSidebar();
+                });
+            }
+            if (overlay) overlay.addEventListener('click', closeSidebar);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSidebar(); });
+
+            document.querySelectorAll('.nav-item').forEach(function(item) {
+                item.addEventListener('click', function(e) {
+                    var id = this.dataset.target;
+                    if (!id) return;
+                    var el = document.getElementById(id);
+                    if (!el) return;
+                    e.preventDefault();
+                    window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 80, behavior: 'smooth' });
+                    document.querySelectorAll('.nav-item').forEach(function(n) { n.classList.remove('active'); });
+                    this.classList.add('active');
+                    if (window.innerWidth <= 1024) closeSidebar();
+                });
+            });
+
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        document.querySelectorAll('.nav-item').forEach(function(item) {
+                            if (item.dataset.target === entry.target.id) item.classList.add('active');
+                            else item.classList.remove('active');
+                        });
+                    }
+                });
+            }, { rootMargin: '-80px 0px -40% 0px' });
+            document.querySelectorAll('.section, .hero').forEach(function(s) { observer.observe(s); });
+        })();
+    </script>
+</body>
+</html>
